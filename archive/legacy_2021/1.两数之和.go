@@ -6,15 +6,14 @@
 
 // @lc code=start
 func twoSum(nums []int, target int) []int {
-	hashTable := map[int]int{}
-	for i, x := range nums {
-		if p, ok := hashTable[target-x]; ok {
-			return []int{p, i}
+	hashmap := make(map[int]int)
+	for k, v := range nums {
+		if _, ok := hashmap[target-v]; ok {
+			return []int{hashmap[target-v], k}
 		}
-		hashTable[x] = i
+		hashmap[v] = k
 	}
-	return nil
+	return []int{}
 }
 
 // @lc code=end
-
